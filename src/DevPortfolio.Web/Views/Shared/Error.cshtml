@@ -1,0 +1,27 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="dp-section" aria-labelledby="error-heading">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="dp-card p-4 p-md-5">
+                    <p class="dp-eyebrow">Error</p>
+                    <h1 id="error-heading" class="h2 fw-bold mb-3">Unable to complete request</h1>
+                    <p class="dp-text-secondary mb-4">
+                        An error occurred while processing your request. Please try again shortly.
+                    </p>
+                    @if (Model?.ShowRequestId == true)
+                    {
+                        <p class="dp-mono small dp-text-secondary mb-4">
+                            Reference ID: <code>@Model.RequestId</code>
+                        </p>
+                    }
+                    <a asp-controller="Home" asp-action="Index" class="dp-btn-primary">Return Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,69 @@
+@model IReadOnlyList<AdminExperienceListItemViewModel>
+@{
+    ViewData["Title"] = "Experience";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="dp-eyebrow mb-1">Career</p>
+        <h1 class="h3 fw-bold mb-0">Experience</h1>
+    </div>
+    <a asp-area="Admin" asp-controller="Experiences" asp-action="Create" class="dp-btn-primary">
+        + New Experience
+    </a>
+</div>
+
+<div class="dp-card p-0 overflow-hidden">
+    @if (Model.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="dp-table">
+                <thead>
+                    <tr>
+                        <th>Role &amp; Company</th>
+                        <th>Period</th>
+                        <th>Order</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@item.Position</div>
+                                <div class="small" style="color: var(--accent-primary);">@item.Company</div>
+                            </td>
+                            <td class="dp-mono small">
+                                @item.DateRangeLabel
+                                @if (item.IsCurrent)
+                                {
+                                    <span class="dp-badge-published ms-2">Current</span>
+                                }
+                            </td>
+                            <td class="dp-mono small">@item.SortOrder</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-2">
+                                    <a asp-area="Admin" asp-controller="Experiences" asp-action="Edit" asp-route-id="@item.Id"
+                                       class="dp-btn-secondary py-1 px-2 small">Edit</a>
+                                    <form asp-area="Admin" asp-controller="Experiences" asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                          data-confirm="Delete this experience entry?">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dp-btn-danger-outline">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="p-4">
+            <p class="mb-2 fw-medium">No experience entries added yet.</p>
+            <a asp-area="Admin" asp-controller="Experiences" asp-action="Create" class="dp-btn-primary">Add First Entry</a>
+        </div>
+    }
+</div>

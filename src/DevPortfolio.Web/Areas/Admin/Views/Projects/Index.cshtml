@@ -1,0 +1,92 @@
+@model IReadOnlyList<AdminProjectListItemViewModel>
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="dp-eyebrow mb-1">Content Management</p>
+        <h1 class="h3 fw-bold mb-0">Projects</h1>
+    </div>
+    <a asp-area="Admin" asp-controller="Projects" asp-action="Create" class="dp-btn-primary">
+        + New Project
+    </a>
+</div>
+
+<div class="dp-card p-0 overflow-hidden">
+    @if (Model.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="dp-table">
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Status</th>
+                        <th>Order</th>
+                        <th>Techs</th>
+                        <th>Images</th>
+                        <th>Updated (UTC)</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@item.Title</div>
+                                <div class="small dp-mono dp-text-secondary">/@item.Slug @(item.IsFeatured ? "· Featured" : "")</div>
+                            </td>
+                            <td>
+                                @if (item.Status == ProjectStatus.Published)
+                                {
+                                    <span class="dp-badge-published">Published</span>
+                                }
+                                else
+                                {
+                                    <span class="dp-badge-draft">Draft</span>
+                                }
+                            </td>
+                            <td class="dp-mono small">@item.SortOrder</td>
+                            <td class="dp-mono small">@item.TechnologyCount</td>
+                            <td class="dp-mono small">@item.ImageCount</td>
+                            <td class="dp-mono small dp-text-secondary">@item.UpdatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    @if (item.Status == ProjectStatus.Published)
+                                    {
+                                        <a asp-area="" asp-controller="Projects" asp-action="Details" asp-route-slug="@item.Slug"
+                                           target="_blank" rel="noopener noreferrer"
+                                           class="dp-btn-secondary py-1 px-2 small">View</a>
+                                    }
+                                    <a asp-area="Admin" asp-controller="Projects" asp-action="Edit" asp-route-id="@item.Id"
+                                       class="dp-btn-secondary py-1 px-2 small">Edit</a>
+
+                                    <form asp-area="Admin" asp-controller="Projects" asp-action="ToggleStatus" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dp-btn-secondary py-1 px-2 small">
+                                            @(item.Status == ProjectStatus.Published ? "Set Draft" : "Publish")
+                                        </button>
+                                    </form>
+
+                                    <form asp-area="Admin" asp-controller="Projects" asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                          data-confirm="Delete this project and its uploaded screenshots?">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dp-btn-danger-outline">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="p-4">
+            <p class="mb-2 fw-medium">No projects found.</p>
+            <a asp-area="Admin" asp-controller="Projects" asp-action="Create" class="dp-btn-primary">Create First Project</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,64 @@
+@model IReadOnlyList<EducationItemViewModel>
+@{
+    ViewData["Title"] = T["Nav.About"];
+    ViewData["MetaDescription"] = T["About.Lead"];
+}
+
+<section class="dp-section-sm" aria-labelledby="about-heading">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-9">
+                <p class="dp-eyebrow">@T["About.Eyebrow"]</p>
+                <h1 id="about-heading" class="h2 fw-bold mb-3">@T["About.Heading"]</h1>
+                <p class="dp-hero-lead mb-0">@T["About.Lead"]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dp-section-sm dp-section-divider" aria-labelledby="background-heading">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <article class="dp-card h-100">
+                    <p class="dp-eyebrow">@T["About.Card1Eyebrow"]</p>
+                    <h2 id="background-heading" class="h5 fw-semibold mb-3">@T["About.Card1Title"]</h2>
+                    <p class="dp-text-secondary mb-0">@T["About.Card1Body"]</p>
+                </article>
+            </div>
+
+            <div class="col-lg-4">
+                <article class="dp-card h-100">
+                    <p class="dp-eyebrow">@T["About.Card2Eyebrow"]</p>
+                    <h2 class="h5 fw-semibold mb-3">@T["About.Card2Title"]</h2>
+                    <p class="dp-text-secondary mb-0">@T["About.Card2Body"]</p>
+                </article>
+            </div>
+
+            <div class="col-lg-4">
+                <article class="dp-card h-100">
+                    <p class="dp-eyebrow">@T["About.Card3Eyebrow"]</p>
+                    <h2 class="h5 fw-semibold mb-3">@T["About.Card3Title"]</h2>
+                    <p class="dp-text-secondary mb-0">@T["About.Card3Body"]</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dp-section-sm dp-section-divider" aria-labelledby="about-education-heading">
+    <div class="container">
+        <p class="dp-eyebrow mb-1">@T["Edu.Eyebrow"]</p>
+        <h2 id="about-education-heading" class="h4 fw-semibold mb-4">@T["Edu.Heading"]</h2>
+
+        <partial name="_EducationTimeline" model="Model" />
+    </div>
+</section>
+
+<section class="dp-section-sm dp-section-divider">
+    <div class="container d-flex flex-wrap gap-3">
+        <a asp-controller="Projects" asp-action="Index" class="dp-btn-primary">@T["About.ExploreProjects"]</a>
+        <a asp-controller="Experience" asp-action="Index" class="dp-btn-secondary">@T["About.ViewExperience"]</a>
+        <a asp-controller="Contact" asp-action="Index" class="dp-btn-secondary">@T["About.ContactMe"]</a>
+    </div>
+</section>

@@ -1,0 +1,46 @@
+@model ExperienceFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="dp-alert dp-alert-danger mb-4" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Position" class="dp-label"></label>
+        <input asp-for="Position" class="dp-input" placeholder="e.g., Junior C# / .NET Developer" />
+        <span asp-validation-for="Position" class="d-block mt-1"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Company" class="dp-label"></label>
+        <input asp-for="Company" class="dp-input" placeholder="Company or organization name" />
+        <span asp-validation-for="Company" class="d-block mt-1"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="StartDate" class="dp-label"></label>
+        <input asp-for="StartDate" type="date" class="dp-input" />
+        <span asp-validation-for="StartDate" class="d-block mt-1"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="EndDate" class="dp-label"></label>
+        <input asp-for="EndDate" type="date" class="dp-input" />
+        <span asp-validation-for="EndDate" class="d-block mt-1"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="SortOrder" class="dp-label"></label>
+        <input asp-for="SortOrder" type="number" class="dp-input" />
+        <span asp-validation-for="SortOrder" class="d-block mt-1"></span>
+    </div>
+
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="IsCurrent" class="form-check-input" />
+            <label asp-for="IsCurrent" class="form-check-label small"></label>
+        </div>
+        <p class="small dp-text-secondary mb-0 mt-1">When checked, End Date is automatically cleared and shown as "Present".</p>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="dp-label"></label>
+        <textarea asp-for="Description" rows="5" class="dp-input" placeholder="Describe responsibilities and verifiable contributions..."></textarea>
+        <span asp-validation-for="Description" class="d-block mt-1"></span>
+    </div>
+</div>

@@ -1,0 +1,94 @@
+@model AdminContactMessageListViewModel
+@{
+    ViewData["Title"] = "Contact Messages";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="dp-eyebrow mb-1">Inbox</p>
+        <h1 class="h3 fw-bold mb-0">Contact Messages</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-area="Admin" asp-controller="Messages" asp-action="Index"
+           class="dp-filter-chip @(!Model.UnreadOnly ? "active" : "")">
+            All (@Model.TotalCount)
+        </a>
+        <a asp-area="Admin" asp-controller="Messages" asp-action="Index" asp-route-filter="unread"
+           class="dp-filter-chip @(Model.UnreadOnly ? "active" : "")">
+            Unread (@Model.UnreadCount)
+        </a>
+    </div>
+</div>
+
+<div class="dp-card p-0 overflow-hidden">
+    @if (Model.Messages.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="dp-table">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>From</th>
+                        <th>Subject</th>
+                        <th>Received (UTC)</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var msg in Model.Messages)
+                    {
+                        <tr>
+                            <td>
+                                @if (msg.IsRead)
+                                {
+                                    <span class="dp-tag">Read</span>
+                                }
+                                else
+                                {
+                                    <span class="dp-badge-draft">Unread</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@msg.Name</div>
+                                <div class="small dp-text-secondary">@msg.Email</div>
+                            </td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="Messages" asp-action="Details" asp-route-id="@msg.Id" class="text-reset fw-medium">
+                                    @msg.Subject
+                                </a>
+                            </td>
+                            <td class="dp-mono small dp-text-secondary">@msg.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <a asp-area="Admin" asp-controller="Messages" asp-action="Details" asp-route-id="@msg.Id"
+                                       class="dp-btn-secondary py-1 px-2 small">Open</a>
+
+                                    <form asp-area="Admin" asp-controller="Messages" asp-action="ToggleRead" asp-route-id="@msg.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dp-btn-secondary py-1 px-2 small">
+                                            @(msg.IsRead ? "Mark Unread" : "Mark Read")
+                                        </button>
+                                    </form>
+
+                                    <form asp-area="Admin" asp-controller="Messages" asp-action="Delete" asp-route-id="@msg.Id" method="post" class="d-inline"
+                                          data-confirm="Delete this contact message permanently?">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dp-btn-danger-outline">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="p-4">
+            <p class="dp-text-secondary mb-0">
+                @(Model.UnreadOnly ? "No unread messages." : "No contact messages received yet.")
+            </p>
+        </div>
+    }
+</div>

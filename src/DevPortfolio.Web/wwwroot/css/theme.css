@@ -1,0 +1,46 @@
+:root {
+    /* Core Palette (AGENTS.md Design System) */
+    --bg-primary: #101114;
+    --bg-surface: #1B1D24;
+    --bg-surface-elevated: #22252F;
+    --accent-primary: #A5B4FC;
+    --accent-primary-hover: #C7D2FE;
+    --accent-muted: rgba(165, 180, 252, 0.12);
+    --text-main: #E7E8EE;
+    --text-secondary: #A1A1AA;
+    --border-subtle: #34363D;
+    --border-hover: #4A4D57;
+
+    /* Semantic Status Colors */
+    --status-success-bg: rgba(34, 197, 94, 0.12);
+    --status-success-border: rgba(34, 197, 94, 0.35);
+    --status-success-text: #86EFAC;
+    --status-danger-bg: rgba(239, 68, 68, 0.12);
+    --status-danger-border: rgba(239, 68, 68, 0.35);
+    --status-danger-text: #FCA5A5;
+    --status-warning-bg: rgba(245, 158, 11, 0.12);
+    --status-warning-border: rgba(245, 158, 11, 0.35);
+    --status-warning-text: #FCD34D;
+
+    /* Typography */
+    --font-sans: "Inter", "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Layout & Radii */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.875rem;
+    --radius-pill: 9999px;
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.25);
+    --transition-fast: 160ms ease;
+
+    /* Bootstrap 5 Variable Overrides */
+    --bs-body-bg: var(--bg-primary);
+    --bs-body-color: var(--text-main);
+    --bs-secondary-color: var(--text-secondary);
+    --bs-border-color: var(--border-subtle);
+    --bs-link-color: var(--accent-primary);
+    --bs-link-hover-color: var(--accent-primary-hover);
+    --bs-body-font-family: var(--font-sans);
+}

@@ -1,0 +1,53 @@
+@model ProjectCardViewModel
+
+<article class="dp-card dp-card-interactive h-100 d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+        <h3 class="h5 mb-0 fw-semibold">
+            <a asp-area=""
+               asp-controller="Projects"
+               asp-action="Details"
+               asp-route-slug="@Model.Slug"
+               class="text-reset">
+                @Model.Title
+            </a>
+        </h3>
+        @if (Model.IsFeatured)
+        {
+            <span class="dp-tag dp-tag-accent flex-shrink-0">@T["Project.Featured"]</span>
+        }
+    </div>
+
+    <p class="dp-text-secondary mb-3 flex-grow-1">@Model.Summary</p>
+
+    @if (Model.Technologies.Count > 0)
+    {
+        <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3" aria-label="Technologies used">
+            @foreach (var tech in Model.Technologies)
+            {
+                <li><span class="dp-tag">@tech</span></li>
+            }
+        </ul>
+    }
+
+    <div class="d-flex flex-wrap align-items-center gap-3 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
+        <a asp-area=""
+           asp-controller="Projects"
+           asp-action="Details"
+           asp-route-slug="@Model.Slug"
+           class="dp-mono small fw-medium">
+            @T["Project.ReadCaseStudy"] &rarr;
+        </a>
+        @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl))
+        {
+            <a href="@Model.GitHubUrl" target="_blank" rel="noopener noreferrer" class="small dp-text-secondary">
+                GitHub
+            </a>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.DemoUrl))
+        {
+            <a href="@Model.DemoUrl" target="_blank" rel="noopener noreferrer" class="small dp-text-secondary">
+                @T["Project.LiveDemo"]
+            </a>
+        }
+    </div>
+</article>

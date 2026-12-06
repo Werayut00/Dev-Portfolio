@@ -1,0 +1,98 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    string ActiveClass(string controller) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+<!DOCTYPE html>
+<html lang="@T.CurrentLanguage">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] is string t && !string.IsNullOrWhiteSpace(t) ? $"{t} | {T["Admin.Title"]} - DevPortfolio" : $"{T["Admin.Title"]} | DevPortfolio")</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#admin-main">@T["Nav.SkipToMain"]</a>
+
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-md dp-navbar" aria-label="Admin navigation">
+            <div class="container">
+                <a class="navbar-brand dp-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <span class="dp-brand-accent">&lt;/&gt;</span> @T["Admin.Title"]
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#adminNavbar"
+                        aria-controls="adminNavbar"
+                        aria-expanded="false"
+                        aria-label="@T["Nav.ToggleMenu"]">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="adminNavbar">
+                    <ul class="navbar-nav me-auto gap-1 mt-3 mt-md-0">
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@T["Admin.Dashboard"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Projects")" asp-area="Admin" asp-controller="Projects" asp-action="Index">@T["Nav.Projects"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Technologies")" asp-area="Admin" asp-controller="Technologies" asp-action="Index">@T["Admin.Technologies"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Experiences")" asp-area="Admin" asp-controller="Experiences" asp-action="Index">@T["Nav.Experience"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Educations")" asp-area="Admin" asp-controller="Educations" asp-action="Index">@T["Admin.Education"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Messages")" asp-area="Admin" asp-controller="Messages" asp-action="Index">@T["Admin.Messages"]</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-3 mt-md-0">
+                        <form asp-area="" asp-controller="Language" asp-action="Set" method="post" class="dp-lang-switcher" aria-label="@T["Nav.SwitchLanguage"]">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                            <button type="submit" name="culture" value="th" class="dp-lang-btn @(T.IsThai ? "active" : "")">TH</button>
+                            <button type="submit" name="culture" value="en" class="dp-lang-btn @(!T.IsThai ? "active" : "")">EN</button>
+                        </form>
+                        <a asp-area="" asp-controller="Home" asp-action="Index" class="small dp-text-secondary">
+                            @T["Admin.ViewPublicSite"]
+                        </a>
+                        <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="dp-btn-secondary py-1 px-3 small">@T["Admin.SignOut"]</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="admin-main" class="py-4" tabindex="-1">
+        <div class="container">
+            @if (TempData["AdminSuccess"] is string successMessage)
+            {
+                <div class="dp-alert dp-alert-success mb-4" role="status">@successMessage</div>
+            }
+            @if (TempData["AdminError"] is string errorMessage)
+            {
+                <div class="dp-alert dp-alert-danger mb-4" role="alert">@errorMessage</div>
+            }
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

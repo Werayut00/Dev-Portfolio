@@ -1,0 +1,19 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = T["Admin.AccessDeniedTitle"];
+}
+
+<section class="dp-section" aria-labelledby="access-denied-heading">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="dp-card p-4 p-md-5">
+                    <p class="dp-eyebrow">Error 403</p>
+                    <h1 id="access-denied-heading" class="h3 fw-bold mb-3">@T["Admin.AccessDeniedTitle"]</h1>
+                    <p class="dp-text-secondary mb-4">@T["Admin.AccessDeniedBody"]</p>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="dp-btn-primary">@T["Error.BackHome"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

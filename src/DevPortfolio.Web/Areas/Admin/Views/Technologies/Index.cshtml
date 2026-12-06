@@ -1,0 +1,72 @@
+@model IReadOnlyList<AdminTechnologyListItemViewModel>
+@{
+    ViewData["Title"] = "Technologies";
+}
+
+<div class="mb-4">
+    <p class="dp-eyebrow mb-1">Catalog</p>
+    <h1 class="h3 fw-bold mb-0">Technologies</h1>
+</div>
+
+<div class="dp-card p-4 mb-4">
+    <h2 class="h6 fw-semibold mb-3">Add Technology</h2>
+    <form asp-area="Admin" asp-controller="Technologies" asp-action="Create" method="post" class="row g-3 align-items-end">
+        @Html.AntiForgeryToken()
+        <div class="col-md-5">
+            <label for="tech-name" class="dp-label">Name</label>
+            <input id="tech-name" name="Name" maxlength="80" class="dp-input" placeholder="e.g., ASP.NET Core MVC" required />
+        </div>
+        <div class="col-md-5">
+            <label for="tech-category" class="dp-label">Category</label>
+            <input id="tech-category" name="Category" maxlength="60" class="dp-input" placeholder="e.g., Backend, Database, Frontend" required />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="dp-btn-primary w-100">Add</button>
+        </div>
+    </form>
+</div>
+
+<div class="dp-card p-0 overflow-hidden">
+    @if (Model.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="dp-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Linked Projects</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var tech in Model)
+                    {
+                        <tr>
+                            <td class="fw-medium">@tech.Name</td>
+                            <td><span class="dp-tag">@tech.Category</span></td>
+                            <td class="dp-mono small">@tech.ProjectCount</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-2">
+                                    <a asp-area="Admin" asp-controller="Technologies" asp-action="Edit" asp-route-id="@tech.Id"
+                                       class="dp-btn-secondary py-1 px-2 small">Edit</a>
+                                    <form asp-area="Admin" asp-controller="Technologies" asp-action="Delete" asp-route-id="@tech.Id" method="post" class="d-inline"
+                                          data-confirm="Delete this technology tag?">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dp-btn-danger-outline">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="p-4">
+            <p class="dp-text-secondary mb-0">No technologies configured yet.</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,181 @@
+@model ProjectDetailViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["MetaDescription"] = Model.Summary;
+}
+
+<article>
+    <section class="dp-section-sm" aria-labelledby="project-title">
+        <div class="container">
+            <nav aria-label="Breadcrumb" class="mb-3">
+                <a asp-controller="Projects" asp-action="Index" class="dp-mono small dp-text-secondary">
+                    &larr; @T["Detail.BackToProjects"]
+                </a>
+            </nav>
+
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-8">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <span class="dp-eyebrow mb-0">@T["Detail.CaseStudy"]</span>
+                        @if (Model.IsFeatured)
+                        {
+                            <span class="dp-tag dp-tag-accent">@T["Project.Featured"]</span>
+                        }
+                    </div>
+                    <h1 id="project-title" class="h1 fw-bold mb-3">@Model.Title</h1>
+                    <p class="dp-hero-lead mb-4">@Model.Summary</p>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl) || !string.IsNullOrWhiteSpace(Model.DemoUrl))
+                    {
+                        <div class="d-flex flex-wrap gap-3">
+                            @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl))
+                            {
+                                <a href="@Model.GitHubUrl" target="_blank" rel="noopener noreferrer" class="dp-btn-primary">
+                                    @T["Detail.ViewGitHub"]
+                                </a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.DemoUrl))
+                            {
+                                <a href="@Model.DemoUrl" target="_blank" rel="noopener noreferrer" class="dp-btn-secondary">
+                                    @T["Detail.OpenDemo"]
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="col-lg-4">
+                    <aside class="dp-card" aria-label="@T["Detail.TechStack"]">
+                        <h2 class="h6 fw-semibold mb-3">@T["Detail.TechStack"]</h2>
+                        @if (Model.TechnologyGroups.Count > 0)
+                        {
+                            <div class="d-flex flex-column gap-3">
+                                @foreach (var group in Model.TechnologyGroups)
+                                {
+                                    <div>
+                                        <p class="small dp-text-secondary mb-2">@group.Category</p>
+                                        <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                                            @foreach (var item in group.Items)
+                                            {
+                                                <li>
+                                                    <a asp-controller="Projects"
+                                                       asp-action="Index"
+                                                       asp-route-technology="@item"
+                                                       class="dp-tag">
+                                                        @item
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="small dp-text-secondary mb-0">@T["Detail.NoTech"]</p>
+                        }
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dp-section-sm dp-section-divider">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8 d-flex flex-column gap-4">
+                    <section class="dp-card" aria-labelledby="overview-heading">
+                        <h2 id="overview-heading" class="h5 fw-semibold mb-3">@T["Detail.Overview"]</h2>
+                        <p class="dp-text-secondary mb-0 dp-prose">@Model.Description</p>
+                    </section>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ProblemStatement))
+                    {
+                        <section class="dp-card" aria-labelledby="problem-heading">
+                            <h2 id="problem-heading" class="h5 fw-semibold mb-3">@T["Detail.Problem"]</h2>
+                            <p class="dp-text-secondary mb-0 dp-prose">@Model.ProblemStatement</p>
+                        </section>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Solution))
+                    {
+                        <section class="dp-card" aria-labelledby="solution-heading">
+                            <h2 id="solution-heading" class="h5 fw-semibold mb-3">@T["Detail.Solution"]</h2>
+                            <p class="dp-text-secondary mb-0 dp-prose">@Model.Solution</p>
+                        </section>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Responsibilities))
+                    {
+                        <section class="dp-card" aria-labelledby="responsibilities-heading">
+                            <h2 id="responsibilities-heading" class="h5 fw-semibold mb-3">@T["Detail.Responsibilities"]</h2>
+                            <p class="dp-text-secondary mb-0 dp-prose">@Model.Responsibilities</p>
+                        </section>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Architecture))
+                    {
+                        <section class="dp-card" aria-labelledby="architecture-heading">
+                            <h2 id="architecture-heading" class="h5 fw-semibold mb-3">@T["Detail.Architecture"]</h2>
+                            <p class="dp-text-secondary mb-0 dp-prose">@Model.Architecture</p>
+                        </section>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.DatabaseDesign))
+                    {
+                        <section class="dp-card" aria-labelledby="database-heading">
+                            <h2 id="database-heading" class="h5 fw-semibold mb-3">@T["Detail.Database"]</h2>
+                            <p class="dp-text-secondary mb-0 dp-prose">@Model.DatabaseDesign</p>
+                        </section>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ChallengesAndLessons))
+                    {
+                        <section class="dp-card" aria-labelledby="challenges-heading">
+                            <h2 id="challenges-heading" class="h5 fw-semibold mb-3">@T["Detail.Challenges"]</h2>
+                            <p class="dp-text-secondary mb-0 dp-prose">@Model.ChallengesAndLessons</p>
+                        </section>
+                    }
+
+                    @if (Model.Screenshots.Count > 0)
+                    {
+                        <section class="dp-card" aria-labelledby="screenshots-heading">
+                            <h2 id="screenshots-heading" class="h5 fw-semibold mb-3">@T["Detail.Screenshots"]</h2>
+                            <div class="row g-3">
+                                @foreach (var shot in Model.Screenshots)
+                                {
+                                    <div class="col-md-6">
+                                        <figure class="dp-screenshot mb-0">
+                                            <img src="@shot.ImageUrl"
+                                                 alt="@shot.AltText"
+                                                 class="img-fluid rounded"
+                                                 loading="lazy" />
+                                            <figcaption class="small dp-text-secondary mt-2">@shot.AltText</figcaption>
+                                        </figure>
+                                    </div>
+                                }
+                            </div>
+                        </section>
+                    }
+                </div>
+
+                <div class="col-lg-4">
+                    <aside class="dp-card" aria-label="@T["Detail.NextSteps"]">
+                        <p class="dp-eyebrow mb-2">@T["Detail.NextSteps"]</p>
+                        <h2 class="h6 fw-semibold mb-2">@T["Detail.QuestionsTitle"]</h2>
+                        <p class="small dp-text-secondary mb-3">@T["Detail.QuestionsBody"]</p>
+                        <div class="d-flex flex-column gap-2">
+                            <a asp-controller="Contact" asp-action="Index" class="dp-btn-primary">
+                                @T["Detail.DiscussProject"]
+                            </a>
+                            <a asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">
+                                @T["Home.AllProjects"]
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+</article>

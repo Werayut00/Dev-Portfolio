@@ -1,0 +1,92 @@
+@model ProjectFormViewModel
+@{
+    ViewData["Title"] = $"Edit {Model.Title}";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="dp-eyebrow mb-1">Projects</p>
+        <h1 class="h3 fw-bold mb-0">Edit Project</h1>
+    </div>
+    <div class="d-flex gap-2">
+        @if (Model.Status == ProjectStatus.Published && !string.IsNullOrWhiteSpace(Model.Slug))
+        {
+            <a asp-area="" asp-controller="Projects" asp-action="Details" asp-route-slug="@Model.Slug"
+               target="_blank" rel="noopener noreferrer" class="dp-btn-secondary">View Public Page</a>
+        }
+        <a asp-area="Admin" asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="dp-card p-4 mb-4">
+    <form asp-area="Admin" asp-controller="Projects" asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+        @Html.AntiForgeryToken()
+        <partial name="_ProjectForm" model="Model" />
+
+        <div class="d-flex gap-3 mt-4 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+            <button type="submit" class="dp-btn-primary">Save Changes</button>
+            <a asp-area="Admin" asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<section class="dp-card p-4" aria-labelledby="images-heading">
+    <h2 id="images-heading" class="h5 fw-semibold mb-1">Project Screenshots</h2>
+    <p class="small dp-text-secondary mb-4">
+        Upload PNG, JPG, JPEG, or WEBP images (max 5 MB each). Files are validated on the server before storage.
+    </p>
+
+    <form asp-area="Admin"
+          asp-controller="Projects"
+          asp-action="AddImage"
+          asp-route-id="@Model.Id"
+          method="post"
+          enctype="multipart/form-data"
+          class="row g-3 align-items-end mb-4 pb-4 border-bottom"
+          style="border-color: var(--border-subtle) !important;">
+        @Html.AntiForgeryToken()
+
+        <div class="col-md-4">
+            <label for="imageFile" class="dp-label">Image File</label>
+            <input id="imageFile" name="imageFile" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="dp-input" required />
+        </div>
+        <div class="col-md-4">
+            <label for="altText" class="dp-label">Alt Text</label>
+            <input id="altText" name="altText" type="text" maxlength="200" class="dp-input" placeholder="Describe the screenshot" required />
+        </div>
+        <div class="col-md-2">
+            <label for="sortOrder" class="dp-label">Sort Order</label>
+            <input id="sortOrder" name="sortOrder" type="number" min="0" max="1000" value="@(Model.Images.Count + 1)" class="dp-input" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="dp-btn-primary w-100">Upload</button>
+        </div>
+    </form>
+
+    @if (Model.Images.Count > 0)
+    {
+        <div class="row g-3">
+            @foreach (var img in Model.Images)
+            {
+                <div class="col-md-4">
+                    <div class="dp-card p-3 h-100 d-flex flex-column">
+                        <div class="dp-screenshot mb-2">
+                            <img src="@img.ImageUrl" alt="@img.AltText" class="rounded" loading="lazy" />
+                        </div>
+                        <p class="small mb-1">@img.AltText</p>
+                        <p class="dp-mono small dp-text-secondary mb-3">Order: @img.SortOrder</p>
+                        <form asp-area="Admin" asp-controller="Projects" asp-action="DeleteImage" asp-route-id="@img.Id" method="post" class="mt-auto"
+                              data-confirm="Remove this screenshot?">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="dp-btn-danger-outline w-100">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="small dp-text-secondary mb-0">No screenshots uploaded for this project yet.</p>
+    }
+</section>

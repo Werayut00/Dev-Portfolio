@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = T["Error.404Title"];
+}
+
+<section class="dp-section" aria-labelledby="not-found-heading">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="dp-card p-4 p-md-5">
+                    <p class="dp-eyebrow">Error 404</p>
+                    <h1 id="not-found-heading" class="h2 fw-bold mb-3">@T["Error.404Title"]</h1>
+                    <p class="dp-text-secondary mb-4">@T["Error.404Body"]</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a asp-controller="Home" asp-action="Index" class="dp-btn-primary">@T["Error.BackHome"]</a>
+                        <a asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">@T["Error.BrowseProjects"]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

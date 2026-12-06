@@ -1,0 +1,159 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = T["Nav.Home"];
+    ViewData["MetaDescription"] = T["Home.MetaDescription"];
+}
+
+<section class="dp-hero" aria-labelledby="hero-heading">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <p class="dp-eyebrow">C# &middot; ASP.NET Core MVC &middot; SQL Server</p>
+                <h1 id="hero-heading" class="dp-hero-title mb-3">
+                    @T["Home.HeroTitle"]
+                </h1>
+                <p class="dp-hero-lead mb-4">
+                    @T["Home.HeroLead"]
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Projects" asp-action="Index" class="dp-btn-primary">
+                        @T["Home.ViewProjects"]
+                    </a>
+                    <a asp-controller="Contact" asp-action="Index" class="dp-btn-secondary">
+                        @T["Home.GetInTouch"]
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <aside class="dp-card" aria-label="@T["Home.CoreFocus"]">
+                    <p class="dp-eyebrow mb-3">@T["Home.CoreFocus"]</p>
+                    <dl class="mb-0 row gy-2 small">
+                        <dt class="col-5 dp-text-secondary fw-normal">@T["Home.PrimaryStack"]</dt>
+                        <dd class="col-7 mb-0 dp-mono">C# / ASP.NET Core</dd>
+                        <dt class="col-5 dp-text-secondary fw-normal">@T["Home.DataAccess"]</dt>
+                        <dd class="col-7 mb-0 dp-mono">EF Core / SQL Server</dd>
+                        <dt class="col-5 dp-text-secondary fw-normal">@T["Home.UiLayer"]</dt>
+                        <dd class="col-7 mb-0 dp-mono">Razor / Bootstrap 5</dd>
+                        <dt class="col-5 dp-text-secondary fw-normal">@T["Home.Quality"]</dt>
+                        <dd class="col-7 mb-0 dp-mono">xUnit / Validation</dd>
+                    </dl>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dp-section dp-section-divider" aria-labelledby="tech-heading">
+    <div class="container">
+        <div class="mb-4">
+            <p class="dp-eyebrow">@T["Home.TechEyebrow"]</p>
+            <h2 id="tech-heading" class="h3 fw-semibold mb-0">@T["Home.TechHeading"]</h2>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var group in Model.PrimaryTechnologies)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="dp-card h-100">
+                        <h3 class="h6 fw-semibold mb-3">@group.Category</h3>
+                        <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                            @foreach (var item in group.Items)
+                            {
+                                <li><span class="dp-tag">@item</span></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="dp-section dp-section-divider" aria-labelledby="projects-heading">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <p class="dp-eyebrow">@T["Home.SelectedWork"]</p>
+                <h2 id="projects-heading" class="h3 fw-semibold mb-0">@T["Home.FeaturedProjects"]</h2>
+            </div>
+            <a asp-controller="Projects" asp-action="Index" class="dp-mono small">
+                @T["Home.AllProjects"] &rarr;
+            </a>
+        </div>
+
+        @if (Model.FeaturedProjects.Count > 0)
+        {
+            <div class="row g-4">
+                @foreach (var project in Model.FeaturedProjects)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <partial name="_ProjectCard" model="project" />
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="dp-card">
+                <p class="mb-2 fw-medium">@T["Home.NoProjectsTitle"]</p>
+                <p class="dp-text-secondary mb-0 small">@T["Home.NoProjectsBody"]</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="dp-section dp-section-divider" aria-labelledby="experience-heading">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <p class="dp-eyebrow">@T["Home.BackgroundEyebrow"]</p>
+                <h2 id="experience-heading" class="h3 fw-semibold mb-0">@T["Home.ExperienceHeading"]</h2>
+            </div>
+            <a asp-controller="Experience" asp-action="Index" class="dp-mono small">
+                @T["Home.FullTimeline"] &rarr;
+            </a>
+        </div>
+
+        @if (Model.RecentExperiences.Count > 0)
+        {
+            <div class="dp-timeline">
+                @foreach (var item in Model.RecentExperiences)
+                {
+                    <article class="dp-timeline-item">
+                        <span class="dp-timeline-dot" aria-hidden="true"></span>
+                        <div class="dp-card">
+                            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-1">
+                                <h3 class="h5 fw-semibold mb-0">@item.Position</h3>
+                                <span class="dp-mono small dp-text-secondary">@item.DateRangeLabel</span>
+                            </div>
+                            <p class="small mb-2" style="color: var(--accent-primary);">@item.Company</p>
+                            <p class="dp-text-secondary mb-0">@item.Description</p>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="dp-card">
+                <p class="mb-2 fw-medium">@T["Home.NoExpTitle"]</p>
+                <p class="dp-text-secondary mb-0 small">@T["Home.NoExpBody"]</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="dp-section dp-section-divider" aria-labelledby="cta-heading">
+    <div class="container">
+        <div class="dp-card d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-4 p-4 p-md-5">
+            <div>
+                <p class="dp-eyebrow mb-2">@T["Contact.Eyebrow"]</p>
+                <h2 id="cta-heading" class="h4 fw-semibold mb-2">@T["Home.CtaHeading"]</h2>
+                <p class="dp-text-secondary mb-0">@T["Home.CtaBody"]</p>
+            </div>
+            <a asp-controller="Contact" asp-action="Index" class="dp-btn-primary flex-shrink-0">
+                @T["Home.SendMessage"]
+            </a>
+        </div>
+    </div>
+</section>

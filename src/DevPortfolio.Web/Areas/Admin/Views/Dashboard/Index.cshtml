@@ -1,0 +1,103 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <p class="dp-eyebrow mb-1">Overview</p>
+        <h1 class="h3 fw-bold mb-0">Admin Dashboard</h1>
+    </div>
+    <a asp-area="Admin" asp-controller="Projects" asp-action="Create" class="dp-btn-primary">
+        + New Project
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="dp-card h-100">
+            <p class="small dp-text-secondary mb-1">Projects</p>
+            <p class="h2 fw-bold mb-1 dp-mono">@Model.TotalProjects</p>
+            <p class="small dp-text-secondary mb-0">@Model.PublishedProjects published &middot; @Model.DraftProjects draft</p>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="dp-card h-100">
+            <p class="small dp-text-secondary mb-1">Technologies</p>
+            <p class="h2 fw-bold mb-1 dp-mono">@Model.TotalTechnologies</p>
+            <p class="small dp-text-secondary mb-0">Cataloged stack items</p>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="dp-card h-100">
+            <p class="small dp-text-secondary mb-1">Experience &amp; Education</p>
+            <p class="h2 fw-bold mb-1 dp-mono">@Model.TotalExperiences / @Model.TotalEducations</p>
+            <p class="small dp-text-secondary mb-0">Work roles &middot; Education records</p>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="dp-card h-100">
+            <p class="small dp-text-secondary mb-1">Contact Messages</p>
+            <p class="h2 fw-bold mb-1 dp-mono">@Model.TotalMessages</p>
+            <p class="small dp-text-secondary mb-0">@Model.UnreadMessages unread</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="dp-card h-100">
+            <h2 class="h5 fw-semibold mb-2">Projects &amp; Screenshots</h2>
+            <p class="dp-text-secondary small mb-3">
+                Create, edit, publish/unpublish case studies, assign technology tags, and upload verified project screenshots.
+            </p>
+            <a asp-area="Admin" asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">
+                Manage Projects
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="dp-card h-100">
+            <h2 class="h5 fw-semibold mb-2">Technology Catalog</h2>
+            <p class="dp-text-secondary small mb-3">
+                Maintain technology names and categories used for public project filters and stack badges.
+            </p>
+            <a asp-area="Admin" asp-controller="Technologies" asp-action="Index" class="dp-btn-secondary">
+                Manage Technologies
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="dp-card h-100">
+            <h2 class="h5 fw-semibold mb-2">Experience Timeline</h2>
+            <p class="dp-text-secondary small mb-3">
+                Add and update verified work history, responsibilities, and employment dates shown on the public site.
+            </p>
+            <a asp-area="Admin" asp-controller="Experiences" asp-action="Index" class="dp-btn-secondary">
+                Manage Experience
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="dp-card h-100">
+            <h2 class="h5 fw-semibold mb-2">Education History</h2>
+            <p class="dp-text-secondary small mb-3">
+                Manage degrees, institutions, fields of study, and academic coursework displayed on Experience &amp; About pages.
+            </p>
+            <a asp-area="Admin" asp-controller="Educations" asp-action="Index" class="dp-btn-secondary">
+                Manage Education
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="dp-card h-100">
+            <h2 class="h5 fw-semibold mb-2">Contact Messages</h2>
+            <p class="dp-text-secondary small mb-3">
+                Review inquiries submitted through the public contact form, track unread status, and archive messages.
+            </p>
+            <a asp-area="Admin" asp-controller="Messages" asp-action="Index" class="dp-btn-secondary">
+                View Inbox (@Model.UnreadMessages unread)
+            </a>
+        </div>
+    </div>
+</div>

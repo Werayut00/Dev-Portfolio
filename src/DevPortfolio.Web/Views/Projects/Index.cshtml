@@ -1,0 +1,121 @@
+@model ProjectListViewModel
+@{
+    ViewData["Title"] = T["Nav.Projects"];
+    ViewData["MetaDescription"] = T["Projects.Subtitle"];
+}
+
+<section class="dp-section-sm" aria-labelledby="projects-page-heading">
+    <div class="container">
+        <p class="dp-eyebrow">@T["Projects.Eyebrow"]</p>
+        <h1 id="projects-page-heading" class="h2 fw-bold mb-2">@T["Projects.Heading"]</h1>
+        <p class="dp-text-secondary mb-4" style="max-width: 44rem;">
+            @T["Projects.Subtitle"]
+        </p>
+
+        <form method="get" asp-controller="Projects" asp-action="Index" class="dp-card" role="search" aria-label="@T["Projects.FilterButton"]">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label for="project-search" class="dp-label">@T["Projects.SearchLabel"]</label>
+                    <input id="project-search"
+                           name="search"
+                           type="search"
+                           value="@Model.Search"
+                           class="dp-input"
+                           placeholder="@T["Projects.SearchPlaceholder"]" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="project-technology" class="dp-label">@T["Projects.TechLabel"]</label>
+                    <select id="project-technology" name="technology" class="dp-input">
+                        <option value="">@T["Projects.AllTechnologies"]</option>
+                        @foreach (var tech in Model.AvailableTechnologies)
+                        {
+                            var isSelected = string.Equals(Model.SelectedTechnology, tech, StringComparison.OrdinalIgnoreCase);
+                            <option value="@tech" selected="@isSelected">@tech</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="dp-btn-primary w-100">@T["Projects.FilterButton"]</button>
+                </div>
+            </div>
+
+            @if (Model.AvailableTechnologies.Count > 0)
+            {
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                    <span class="small dp-text-secondary me-1">@T["Projects.QuickFilter"]</span>
+                    <a asp-controller="Projects"
+                       asp-action="Index"
+                       asp-route-search="@Model.Search"
+                       class="dp-filter-chip @(string.IsNullOrWhiteSpace(Model.SelectedTechnology) ? "active" : "")">
+                        @T["Projects.All"]
+                    </a>
+                    @foreach (var tech in Model.AvailableTechnologies)
+                    {
+                        var active = string.Equals(Model.SelectedTechnology, tech, StringComparison.OrdinalIgnoreCase);
+                        <a asp-controller="Projects"
+                           asp-action="Index"
+                           asp-route-search="@Model.Search"
+                           asp-route-technology="@tech"
+                           class="dp-filter-chip @(active ? "active" : "")">
+                            @tech
+                        </a>
+                    }
+                    @if (Model.HasActiveFilters)
+                    {
+                        <a asp-controller="Projects" asp-action="Index" class="small dp-mono ms-auto">
+                            @T["Projects.ResetFilters"]
+                        </a>
+                    }
+                </div>
+            }
+        </form>
+    </div>
+</section>
+
+<section class="dp-section-sm dp-section-divider">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <p class="small dp-text-secondary mb-0">
+                @T["Projects.Showing"] <span class="text-light fw-semibold">@Model.Projects.Count</span>
+                @(Model.Projects.Count == 1 ? T["Projects.UnitSingular"] : T["Projects.UnitPlural"])
+                @if (!string.IsNullOrWhiteSpace(Model.SelectedTechnology))
+                {
+                    <span>&middot; <span class="dp-mono text-light">@Model.SelectedTechnology</span></span>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Search))
+                {
+                    <span>&middot; <span class="dp-mono text-light">"@Model.Search"</span></span>
+                }
+            </p>
+        </div>
+
+        @if (Model.Projects.Count > 0)
+        {
+            <div class="row g-4">
+                @foreach (var project in Model.Projects)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <partial name="_ProjectCard" model="project" />
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="dp-card">
+                <h2 class="h5 fw-semibold mb-2">@T["Projects.NoMatchTitle"]</h2>
+                <p class="dp-text-secondary mb-3">
+                    @(Model.HasActiveFilters ? T["Projects.NoMatchFiltered"] : T["Projects.NoMatchEmpty"])
+                </p>
+                @if (Model.HasActiveFilters)
+                {
+                    <a asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">
+                        @T["Projects.ClearFilters"]
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</section>

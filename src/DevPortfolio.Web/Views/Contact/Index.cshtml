@@ -1,0 +1,66 @@
+@model ContactFormViewModel
+@{
+    ViewData["Title"] = T["Nav.Contact"];
+    ViewData["MetaDescription"] = T["Contact.Intro"];
+}
+
+<section class="dp-section-sm" aria-labelledby="contact-heading">
+    <div class="container">
+        <div class="row justify-content-between g-4">
+            <div class="col-lg-5">
+                <p class="dp-eyebrow">@T["Contact.Eyebrow"]</p>
+                <h1 id="contact-heading" class="h2 fw-bold mb-3">@T["Contact.Heading"]</h1>
+                <p class="dp-text-secondary mb-4">@T["Contact.Intro"]</p>
+                <div class="dp-card">
+                    <h2 class="h6 fw-semibold mb-2">@T["Contact.ResponseTitle"]</h2>
+                    <p class="dp-text-secondary small mb-0">@T["Contact.ResponseBody"]</p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="dp-card p-4">
+                    @if (TempData["ContactSuccess"] is string successMessage)
+                    {
+                        <div class="dp-alert dp-alert-success mb-4" role="status">
+                            @successMessage
+                        </div>
+                    }
+
+                    <form asp-action="Index" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="dp-alert dp-alert-danger mb-4" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="dp-label">@T["Contact.NameLabel"]</label>
+                            <input asp-for="Name" class="dp-input" autocomplete="name" placeholder="@T["Contact.NamePlaceholder"]" />
+                            <span asp-validation-for="Name" class="d-block mt-1"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="dp-label">@T["Contact.EmailLabel"]</label>
+                            <input asp-for="Email" type="email" class="dp-input" autocomplete="email" placeholder="you@example.com" />
+                            <span asp-validation-for="Email" class="d-block mt-1"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Subject" class="dp-label">@T["Contact.SubjectLabel"]</label>
+                            <input asp-for="Subject" class="dp-input" placeholder="@T["Contact.SubjectPlaceholder"]" />
+                            <span asp-validation-for="Subject" class="d-block mt-1"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Message" class="dp-label">@T["Contact.MessageLabel"]</label>
+                            <textarea asp-for="Message" rows="5" class="dp-input" placeholder="@T["Contact.MessagePlaceholder"]"></textarea>
+                            <span asp-validation-for="Message" class="d-block mt-1"></span>
+                        </div>
+
+                        <button type="submit" class="dp-btn-primary">
+                            @T["Contact.Submit"]
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

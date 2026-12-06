@@ -1,0 +1,24 @@
+@model ProjectFormViewModel
+@{
+    ViewData["Title"] = "Create Project";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <p class="dp-eyebrow mb-1">Projects</p>
+        <h1 class="h3 fw-bold mb-0">Create Project</h1>
+    </div>
+    <a asp-area="Admin" asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">Back to List</a>
+</div>
+
+<div class="dp-card p-4">
+    <form asp-area="Admin" asp-controller="Projects" asp-action="Create" method="post" novalidate>
+        @Html.AntiForgeryToken()
+        <partial name="_ProjectForm" model="Model" />
+
+        <div class="d-flex gap-3 mt-4 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+            <button type="submit" class="dp-btn-primary">Create Project</button>
+            <a asp-area="Admin" asp-controller="Projects" asp-action="Index" class="dp-btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

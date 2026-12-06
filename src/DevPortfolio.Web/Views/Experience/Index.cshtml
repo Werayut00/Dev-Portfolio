@@ -1,0 +1,57 @@
+@model ExperiencePageViewModel
+@{
+    ViewData["Title"] = T["Nav.Experience"];
+    ViewData["MetaDescription"] = T["Exp.Subtitle"];
+}
+
+<section class="dp-section-sm" aria-labelledby="experience-page-heading">
+    <div class="container">
+        <p class="dp-eyebrow">@T["Exp.Eyebrow"]</p>
+        <h1 id="experience-page-heading" class="h2 fw-bold mb-2">@T["Exp.Heading"]</h1>
+        <p class="dp-text-secondary mb-0" style="max-width: 42rem;">
+            @T["Exp.Subtitle"]
+        </p>
+    </div>
+</section>
+
+<section class="dp-section-sm dp-section-divider" aria-labelledby="work-history-heading">
+    <div class="container">
+        <h2 id="work-history-heading" class="h4 fw-semibold mb-4">@T["Exp.Heading"]</h2>
+
+        @if (Model.Experiences.Count > 0)
+        {
+            <div class="dp-timeline">
+                @foreach (var item in Model.Experiences)
+                {
+                    <article class="dp-timeline-item">
+                        <span class="dp-timeline-dot" aria-hidden="true"></span>
+                        <div class="dp-card">
+                            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-1">
+                                <h3 class="h5 fw-semibold mb-0">@item.Position</h3>
+                                <span class="dp-mono small dp-text-secondary">@item.DateRangeLabel</span>
+                            </div>
+                            <p class="small mb-3" style="color: var(--accent-primary);">@item.Company</p>
+                            <p class="dp-text-secondary mb-0 dp-prose">@item.Description</p>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="dp-card">
+                <h3 class="h5 fw-semibold mb-2">@T["Exp.EmptyTitle"]</h3>
+                <p class="dp-text-secondary mb-0">@T["Exp.EmptyBody"]</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="dp-section-sm dp-section-divider" aria-labelledby="education-history-heading">
+    <div class="container">
+        <p class="dp-eyebrow mb-1">@T["Edu.Eyebrow"]</p>
+        <h2 id="education-history-heading" class="h4 fw-semibold mb-4">@T["Edu.Heading"]</h2>
+
+        <partial name="_EducationTimeline" model="Model.Educations" />
+    </div>
+</section>

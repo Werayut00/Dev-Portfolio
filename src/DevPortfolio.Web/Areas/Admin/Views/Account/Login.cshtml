@@ -1,0 +1,45 @@
+@model AdminLoginViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = T["Admin.SignInTitle"];
+}
+
+<section class="dp-section" aria-labelledby="admin-login-heading">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="dp-card p-4 p-md-5">
+                    <p class="dp-eyebrow">@T["Admin.SignInEyebrow"]</p>
+                    <h1 id="admin-login-heading" class="h3 fw-bold mb-2">@T["Admin.SignInTitle"]</h1>
+                    <p class="dp-text-secondary small mb-4">@T["Admin.SignInHint"]</p>
+
+                    <form asp-area="Admin" asp-controller="Account" asp-action="Login" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input asp-for="ReturnUrl" type="hidden" />
+
+                        <div asp-validation-summary="ModelOnly" class="dp-alert dp-alert-danger mb-4" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="dp-label">@T["Contact.EmailLabel"]</label>
+                            <input asp-for="Email" type="email" class="dp-input" autocomplete="username" />
+                            <span asp-validation-for="Email" class="d-block mt-1"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="dp-label">@T["Admin.PasswordLabel"]</label>
+                            <input asp-for="Password" type="password" class="dp-input" autocomplete="current-password" />
+                            <span asp-validation-for="Password" class="d-block mt-1"></span>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label small dp-text-secondary">@T["Admin.RememberMe"]</label>
+                        </div>
+
+                        <button type="submit" class="dp-btn-primary w-100">@T["Admin.SignInTitle"]</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

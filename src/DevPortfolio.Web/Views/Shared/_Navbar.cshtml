@@ -1,0 +1,77 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    var currentArea = ViewContext.RouteData.Values["area"]?.ToString() ?? string.Empty;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+
+    string ActiveClass(string controller, string? action = null)
+    {
+        if (!string.IsNullOrEmpty(currentArea))
+        {
+            return string.Empty;
+        }
+
+        var matchesController = string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase);
+        var matchesAction = action is null || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase);
+        return matchesController && matchesAction ? "active" : string.Empty;
+    }
+
+    string? AriaCurrent(string controller, string? action = null) =>
+        string.IsNullOrEmpty(ActiveClass(controller, action)) ? null : "page";
+}
+
+<nav class="navbar navbar-expand-md dp-navbar" aria-label="Primary navigation">
+    <div class="container">
+        <a class="navbar-brand dp-brand" asp-area="" asp-controller="Home" asp-action="Index">
+            <span class="dp-brand-accent">&lt;/&gt;</span> DevPortfolio
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#primaryNavbar"
+                aria-controls="primaryNavbar"
+                aria-expanded="false"
+                aria-label="@T["Nav.ToggleMenu"]">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="primaryNavbar">
+            <ul class="navbar-nav ms-auto align-items-md-center gap-1 mt-3 mt-md-0">
+                <li class="nav-item">
+                    <a class="nav-link @ActiveClass("Home", "Index")"
+                       aria-current="@AriaCurrent("Home", "Index")"
+                       asp-area="" asp-controller="Home" asp-action="Index">@T["Nav.Home"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ActiveClass("Projects")"
+                       aria-current="@AriaCurrent("Projects")"
+                       asp-area="" asp-controller="Projects" asp-action="Index">@T["Nav.Projects"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ActiveClass("Experience")"
+                       aria-current="@AriaCurrent("Experience")"
+                       asp-area="" asp-controller="Experience" asp-action="Index">@T["Nav.Experience"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ActiveClass("Home", "About")"
+                       aria-current="@AriaCurrent("Home", "About")"
+                       asp-area="" asp-controller="Home" asp-action="About">@T["Nav.About"]</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @ActiveClass("Contact")"
+                       aria-current="@AriaCurrent("Contact")"
+                       asp-area="" asp-controller="Contact" asp-action="Index">@T["Nav.Contact"]</a>
+                </li>
+                <li class="nav-item ms-md-2 mt-2 mt-md-0">
+                    <form asp-area="" asp-controller="Language" asp-action="Set" method="post" class="dp-lang-switcher" aria-label="@T["Nav.SwitchLanguage"]">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                        <button type="submit" name="culture" value="th" class="dp-lang-btn @(T.IsThai ? "active" : "")" aria-pressed="@(T.IsThai ? "true" : "false")">TH</button>
+                        <button type="submit" name="culture" value="en" class="dp-lang-btn @(!T.IsThai ? "active" : "")" aria-pressed="@(!T.IsThai ? "true" : "false")">EN</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
